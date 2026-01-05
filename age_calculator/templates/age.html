@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-Based Age Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            margin: auto;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        #result {
+            font-size: 18px;
+            color: #333;
+            margin-top: 10px;
+            text-align: left;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-group mb-3">
+                                <label for="txtAge" class="form-label">Enter your age:</label>
+                                <input type="text" id="txtAge" name="txtAge" class="form-control" placeholder="Enter your age">
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Calculate</button>
+                            </div>
+ 
+                            <hr class="my-4">
+
+                            <div class="results">
+                                <div class="form-group mb-3">
+                                    <label for="months" class="form-label">Your Total Months:</label>
+                                    <input type="text" id="months" value="{{ months }}" class="form-control" readonly>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="weeks" class="form-label">Your Total Weeks:</label>
+                                    <input type="text" id="weeks" value="{{ weeks }}" class="form-control" readonly>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="days" class="form-label">Your Total Days:</label>
+                                    <input type="text" id="days" value="{{ days }}" class="form-control" readonly>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="hours" class="form-label">Your Total Hours:</label>
+                                    <input type="text" id="hours" value="{{ hours }}" class="form-control" readonly>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="minutes" class="form-label">Your Total Minutes:</label>
+                                    <input type="text" id="minutes" value="{{ minutes }}" class="form-control" readonly>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="seconds" class="form-label">Your Total Seconds:</label>
+                                    <input type="text" id="seconds" value="{{ seconds }}" class="form-control" readonly>
+                                </div>
+                            </div>
+                        </form>
+                        
+   
+</body>
+</html>
